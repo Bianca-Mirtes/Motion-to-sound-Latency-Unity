@@ -1,58 +1,42 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.XR;
 
 public class MenuController : MonoBehaviour
 {
-    [SerializeField] private bool arOrVR = false;
-    [SerializeField] private bool nativeOrFmod = false;
-
-    [SerializeField] private Button start;
+    [SerializeField] private Button VRwithNative;
+    [SerializeField] private Button VRwithFMOD;
+    [SerializeField] private Button ARwithNative;
+    [SerializeField] private Button ARwithFMOD;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        start.onClick.AddListener(StartScene);
+        VRwithNative.onClick.AddListener(StartSceneVRN);
+        ARwithNative.onClick.AddListener(StartSceneARN);
+        VRwithFMOD.onClick.AddListener(StartSceneVRF);
+        ARwithFMOD.onClick.AddListener(StartSceneARF);
     }
 
-    public void SetArOrVR(Boolean value)
+    public void StartSceneVRF()
     {
-        arOrVR = value;
+        SceneManager.LoadScene(3);
     }
 
-    public void SetNativeOrFMOD(Boolean value)
+    public void StartSceneVRN()
     {
-        nativeOrFmod = value;
+        SceneManager.LoadScene(4);
     }
 
-    public void StartScene()
+    public void StartSceneARN()
     {
-        // AR com native comp
-        if(!arOrVR && !nativeOrFmod)
-        {
-            SceneManager.LoadScene(2);
-            return;
-        }
+        SceneManager.LoadScene(2);
+    }
 
-        // AR with FMOD
-        if (!arOrVR && nativeOrFmod)
-        {
-            SceneManager.LoadScene(1);
-            return;
-        }
-
-        // VR with native comp
-        if (arOrVR && !nativeOrFmod)
-        {
-            SceneManager.LoadScene(4);
-            return;
-        }
-
-        // VR with FMOD
-        if (arOrVR && nativeOrFmod)
-        {
-            SceneManager.LoadScene(3);
-            return;
-        }
+    public void StartSceneARF()
+    {
+        SceneManager.LoadScene(1);
     }
 }
