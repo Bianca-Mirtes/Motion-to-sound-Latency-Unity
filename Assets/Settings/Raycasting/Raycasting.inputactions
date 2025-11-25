@@ -1,0 +1,77 @@
+{
+    "version": 1,
+    "name": "Raycasting",
+    "maps": [
+        {
+            "name": "Raycasting",
+            "id": "68ac5d2f-3f2f-45f7-9755-6a43678c2851",
+            "actions": [
+                {
+                    "name": "LockOnHand",
+                    "type": "Button",
+                    "id": "88944a42-1016-40ee-8ae6-ddafe5e03859",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "LightMove",
+                    "type": "Value",
+                    "id": "f639e0ef-f5e6-4808-849a-005d2ad74ae0",
+                    "expectedControlType": "Vector2",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": true
+                }
+            ],
+            "bindings": [
+                {
+                    "name": "",
+                    "id": "98a5bb05-de91-4e32-b4d0-370aac5e0a7b",
+                    "path": "<XRController>{LeftHand}/{PrimaryTrigger}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LockOnHand",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "05e4b9ca-d5bc-43ac-be45-1c67cb241dc6",
+                    "path": "<XRSimulatedController>{LeftHand}/{PrimaryTrigger}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LockOnHand",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "cd62943a-08d8-4316-8faa-5181614733e2",
+                    "path": "<XRController>{LeftHand}/{Primary2DAxis}",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LightMove",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2b4ed21f-af5e-4e09-9044-65f916bd55b9",
+                    "path": "<XRSimulatedController>{LeftHand}/primary2DAxis",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LightMove",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                }
+            ]
+        }
+    ],
+    "controlSchemes": []
+}
