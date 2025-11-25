@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class ManualRaycaster : MonoBehaviour
 {
@@ -13,6 +14,9 @@ public class ManualRaycaster : MonoBehaviour
     Vector3 startPoint;
     Vector3 endPoint;
 
+    bool isUnlocked = false;
+    Vector2 moveDirection;
+
     void Awake()
     {
         lr = GetComponent<LineRenderer>();
@@ -24,10 +28,22 @@ public class ManualRaycaster : MonoBehaviour
         lr.positionCount = 2;
         lr.startColor = Color.red;
         lr.endColor = Color.red;
+
+        SetRayPosition();
     }
 
     // Update is called once per frame
     void Update()
+    {
+        if (isUnlocked)
+        {
+            SetRayPosition();
+        }
+
+        CheckForColliders();
+    }
+
+    void SetRayPosition()
     {
         startPoint = endPoint = centerPoint.position;
         startPoint.x -= distance/2;
@@ -35,8 +51,6 @@ public class ManualRaycaster : MonoBehaviour
 
         lr.SetPosition(0, startPoint);
         lr.SetPosition(1, endPoint);
-
-        CheckForColliders();
     }
 
     void CheckForColliders(){
@@ -53,5 +67,22 @@ public class ManualRaycaster : MonoBehaviour
             lr.startColor = Color.red;
             lr.endColor = Color.red;
         }
+    }
+
+    public void UnlockRaycast(InputAction.CallbackContext context){
+        if (context.started)
+        {
+            isUnlocked = true;
+        }
+        else
+        {
+            isUnlocked = false;
+        }
+    }
+
+    public void MoveLineOnVertical(InputAction.CallbackContext context)
+    {
+        moveDirection = context.ReadValue<Vector2>().normalized;
+        Debug.Log($"Move Input: {moveDirection}");
     }
 }
